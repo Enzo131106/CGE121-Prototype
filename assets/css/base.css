@@ -1,0 +1,52 @@
+:root {
+    --ink: #101112;
+    --paper: #fafaf7;
+    --yellow: #ffd119;
+    --border: rgb(255 255 255 / 28%);
+    --gutter: clamp(1.25rem, 5.55vw, 8rem);
+    --header-height: clamp(5.5rem, 11svh, 7.5rem);
+    --motion: 180ms ease;
+    --bs-body-bg: var(--ink);
+    --bs-body-color: var(--paper);
+    --bs-body-font-family: Manrope, Arial, sans-serif;
+}
+
+.page-width {
+    max-width: 125rem;
+    padding-inline: var(--gutter);
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body :is(a, button):focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 5px;
+    box-shadow: 0 0 0 5px var(--ink);
+}
+
+@media (max-width: 991.98px) {
+    :root {
+        --header-height: 4.875rem;
+    }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+    :root {
+        --header-height: 4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion: none;
+    }
+}
