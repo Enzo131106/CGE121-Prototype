@@ -25,11 +25,11 @@
     <link rel="stylesheet" href="./assets/css/fonts.css">
     <link rel="stylesheet" href="./assets/css/base.css?v=121817eb">
     <link rel="stylesheet" href="./assets/css/navigation.css?v=74a9159e">
-    <link rel="stylesheet" href="./assets/css/hero.css?v=2c9e2c70">
+    <link rel="stylesheet" href="./assets/css/hero.css?v=1115994b">
 
     <script defer src="./vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <script defer src="./assets/js/navigation.js"></script>
-    <script defer src="./assets/js/hero.js"></script>
+    <script defer src="./assets/js/hero.js?v=0fe0ddfc"></script>
 </head>
 
 <body>
@@ -83,7 +83,7 @@
 
     <main>
         <section id="metiers" class="hero-section carousel slide carousel-fade d-flex flex-column"
-            aria-label="Les métiers de CGE121" aria-roledescription="carrousel" data-bs-interval="false">
+            aria-label="Les métiers de CGE121" aria-roledescription="carrousel">
             <div class="carousel-inner hero-images" aria-hidden="true">
                 <div class="carousel-item active">
                     <img src="./assets/images/tirage-cables.webp" alt="" width="1774" height="887" fetchpriority="high">
@@ -97,7 +97,7 @@
             </div>
 
             <div class="hero-inner container-fluid page-width d-flex flex-column align-items-start">
-                <h1 class="hero-title" aria-live="polite" aria-atomic="true">
+                <h1 class="hero-title" aria-live="off" aria-atomic="true">
                     <span>Tirage de<br> câbles</span>
                     <span hidden>Électricité<br> industrielle</span>
                     <span hidden>Pose<br> d’éclairage</span>
@@ -111,30 +111,34 @@
                 </a>
             </div>
 
-            <div class="hero-controls container-fluid page-width d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center">
-                    <button class="hero-control" type="button" data-bs-target="#metiers" data-bs-slide="prev" aria-label="Métier précédent">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-                    </button>
-                    <button class="hero-control" type="button" data-bs-target="#metiers" data-bs-slide="next" aria-label="Métier suivant">
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-                    </button>
-                    <div class="hero-position d-none d-md-flex align-items-center" aria-hidden="true">
-                        <span class="hero-current">01</span>
-                        <span class="hero-track"></span>
-                        <span>03</span>
-                    </div>
-                </div>
-                <div class="carousel-indicators hero-thumbnails" role="group" aria-label="Choisir un métier">
+            <div class="hero-controls container-fluid page-width d-flex align-items-center">
+                <div class="carousel-indicators hero-services" role="group" aria-label="Choisir un métier">
                     <button type="button" data-bs-target="#metiers" data-bs-slide-to="0" class="active"
-                        aria-label="Tirage de câbles" aria-current="true">
-                        <img src="./assets/images/tirage-cables.webp" alt="" width="112" height="68">
+                        aria-current="true">
+                        <img src="./assets/images/tirage-cables.webp" alt="" width="80" height="48">
+                        <span>Tirage de<br class="d-md-none"> câbles</span>
                     </button>
-                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="1" aria-label="Électricité industrielle">
-                        <img src="./assets/images/electricite.webp" alt="" width="112" height="68" fetchpriority="low">
+                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="1">
+                        <img src="./assets/images/electricite.webp" alt="" width="80" height="48" fetchpriority="low">
+                        <span>Électricité<br class="d-md-none"> industrielle</span>
                     </button>
-                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="2" aria-label="Pose d’éclairage">
-                        <img src="./assets/images/eclairage.webp" alt="" width="112" height="68" fetchpriority="low">
+                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="2">
+                        <img src="./assets/images/eclairage.webp" alt="" width="80" height="48" fetchpriority="low">
+                        <span>Pose<br class="d-md-none"> d’éclairage</span>
+                    </button>
+                </div>
+                <div class="hero-playback d-flex align-items-center">
+                    <button class="hero-control d-none d-sm-grid" type="button" data-bs-target="#metiers" data-bs-slide="prev" aria-label="Métier précédent">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+                    </button>
+                    <button class="hero-control hero-toggle" type="button" aria-label="Lancer le défilement automatique">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="play-icon" d="M6 3.5 20 12 6 20.5Z"/>
+                            <path class="pause-icon" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/>
+                        </svg>
+                    </button>
+                    <button class="hero-control d-none d-sm-grid" type="button" data-bs-target="#metiers" data-bs-slide="next" aria-label="Métier suivant">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
                     </button>
                 </div>
             </div>
