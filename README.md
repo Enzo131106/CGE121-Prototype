@@ -1,4 +1,4 @@
-# CGE121 — Prototype non officiel
+# CGE121 - Prototype non officiel
 
 Ce dépôt contient un prototype de refonte du site de CGE121. Il ne s’agit pas du site officiel de l’entreprise.
 
