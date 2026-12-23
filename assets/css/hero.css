@@ -8,14 +8,13 @@
     min-height: 100dvh;
     padding-top: var(--header-height);
     isolation: isolate;
-    background: #0c0d0e;
+    background: var(--ink);
 }
 
 .hero-images {
     position: absolute;
-    inset: calc(var(--header-height) * .68) 0 0;
+    inset: var(--header-height) 0 0;
     z-index: -2;
-    mask-image: linear-gradient(transparent, black 12%);
 }
 
 .hero-images .carousel-item,
@@ -34,10 +33,10 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 0;
+    inset: var(--header-height) 0 0;
     background:
-        linear-gradient(to right, rgb(5 6 7 / 50%), transparent 62%),
-        linear-gradient(to top, rgb(5 6 7 / 88%), transparent 28%);
+        linear-gradient(to right, color-mix(in srgb, var(--blue) 35%, transparent), transparent 62%),
+        linear-gradient(to top, rgb(0 0 0 / 88%), transparent 30%);
     pointer-events: none;
 }
 
@@ -79,12 +78,12 @@
 }
 
 .hero-button {
-    --bs-btn-color: var(--ink);
+    --bs-btn-color: var(--blue);
     --bs-btn-bg: var(--yellow);
-    --bs-btn-hover-bg: #ffdd57;
-    --bs-btn-hover-color: var(--ink);
-    --bs-btn-active-bg: #f3c000;
-    --bs-btn-active-color: var(--ink);
+    --bs-btn-hover-bg: var(--paper);
+    --bs-btn-hover-color: var(--blue);
+    --bs-btn-active-bg: var(--blue);
+    --bs-btn-active-color: var(--paper);
     gap: .75rem;
     padding: 1rem 1.6rem;
     margin-top: clamp(2rem, 5svh, 3.5rem);
@@ -118,7 +117,7 @@
 .hero-position {
     margin-left: clamp(1.5rem, 2.75vw, 3.5rem);
     gap: 1rem;
-    color: #bcbdbf;
+    color: rgb(255 255 255 / 80%);
     font-weight: 700;
     font-size: .9375rem;
     font-variant-numeric: tabular-nums;
@@ -196,7 +195,7 @@
     padding: 2.5rem 2rem 2rem;
     border-radius: .25rem;
     border: 1px solid var(--border);
-    background: var(--ink);
+    background: var(--blue);
 }
 
 .modal-content .btn-close {
@@ -220,7 +219,7 @@
 }
 
 .modal-content small {
-    color: #ccc;
+    color: rgb(255 255 255 / 80%);
     border-top: 1px solid var(--border);
     padding-top: 1rem;
 }
@@ -237,7 +236,7 @@
     .hero-control:hover {
         background: var(--paper);
         border-color: var(--paper);
-        color: var(--ink);
+        color: var(--blue);
     }
 }
 
@@ -252,8 +251,8 @@
 
     .hero-section::before {
         background:
-            linear-gradient(to right, rgb(5 6 7 / 64%), transparent 68%),
-            linear-gradient(to top, rgb(5 6 7 / 93%), transparent 48%);
+            linear-gradient(to right, color-mix(in srgb, var(--blue) 48%, transparent), transparent 68%),
+            linear-gradient(to top, rgb(0 0 0 / 93%), transparent 48%);
     }
 }
 
@@ -286,8 +285,8 @@
     }
 
     .hero-images {
-        inset: calc(var(--header-height) * .72) 0 14%;
-        mask-image: linear-gradient(transparent, black 10%, black 70%, transparent);
+        inset: var(--header-height) 0 14%;
+        mask-image: linear-gradient(black 70%, transparent);
     }
 
     .hero-images img {
@@ -299,7 +298,9 @@
     }
 
     .hero-section::before {
-        background: linear-gradient(to top, #090a0b 8%, rgb(6 7 8 / 74%) 28%, transparent 65%);
+        background:
+            linear-gradient(to top, color-mix(in srgb, var(--blue) 34%, transparent), transparent 60%),
+            linear-gradient(to top, black 8%, rgb(0 0 0 / 74%) 28%, transparent 65%);
     }
 
     .hero-inner {

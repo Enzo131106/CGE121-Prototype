@@ -2,25 +2,24 @@
     position: absolute;
     inset: 0 0 auto;
     z-index: 10;
+    background: var(--paper);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
 }
 
 .site-header .navbar {
     --bs-navbar-padding-y: 0;
-    --bs-navbar-color: var(--paper);
-    --bs-navbar-hover-color: var(--yellow);
-    --bs-navbar-active-color: var(--paper);
+    --bs-navbar-color: var(--ink);
+    --bs-navbar-hover-color: var(--blue-hover);
+    --bs-navbar-active-color: var(--blue);
     --bs-navbar-nav-link-padding-x: 0;
     height: var(--header-height);
     font-size: .95rem;
     font-weight: 700;
 }
 
-.site-header .navbar::after {
-    content: "";
-    position: absolute;
-    inset: auto var(--gutter) 0;
-    height: 1px;
-    background: var(--border);
+.site-header :is(a, button):focus-visible {
+    outline-color: var(--blue);
+    box-shadow: none;
 }
 
 .navbar-brand {
@@ -29,8 +28,6 @@
 
 .navbar-brand img {
     display: block;
-    width: clamp(8.25rem, 11.6vw, 12.5rem);
-    height: auto;
 }
 
 .navbar-nav {
@@ -49,7 +46,7 @@
     left: 0;
     width: 1.6rem;
     height: 2px;
-    background: var(--yellow);
+    background: var(--cyan);
 }
 
 .navbar .dropdown-toggle::after {
@@ -69,12 +66,12 @@
 }
 
 .navbar .dropdown-menu {
-    --bs-dropdown-bg: #17191a;
+    --bs-dropdown-bg: var(--paper);
     --bs-dropdown-border-radius: .2rem;
-    --bs-dropdown-border-color: var(--border);
-    --bs-dropdown-link-color: var(--paper);
-    --bs-dropdown-link-hover-bg: #27292a;
-    --bs-dropdown-link-hover-color: var(--yellow);
+    --bs-dropdown-border-color: rgb(0 0 0 / 15%);
+    --bs-dropdown-link-color: var(--ink);
+    --bs-dropdown-link-hover-bg: var(--blue);
+    --bs-dropdown-link-hover-color: var(--paper);
     --bs-dropdown-link-active-bg: var(--yellow);
     --bs-dropdown-link-active-color: var(--ink);
     --bs-dropdown-item-padding-y: .75rem;
@@ -86,7 +83,7 @@
     gap: .75rem;
     min-height: 2.75rem;
     font-size: 1.0625rem;
-    color: var(--paper);
+    color: var(--blue);
     text-decoration: none;
     font-variant-numeric: tabular-nums;
     transition: color var(--motion);
@@ -94,7 +91,7 @@
 
 .nav-phone:hover,
 .nav-phone .icon {
-    color: var(--yellow);
+    color: var(--blue-hover);
 }
 
 @media (max-width: 991.98px) {
@@ -114,7 +111,7 @@
         padding: 0;
         place-content: center;
         gap: 6px;
-        color: var(--paper);
+        color: var(--blue);
     }
 
     .navbar-toggler span {
@@ -137,7 +134,7 @@
         inset: 100% 0 auto;
         max-height: calc(100dvh - var(--header-height));
         overflow-y: auto;
-        background: var(--ink);
+        background: var(--paper);
         box-shadow: 0 2rem 3rem rgb(0 0 0 / 35%);
     }
 
@@ -156,7 +153,7 @@
         margin: 0;
         padding: 0;
         border: 0;
-        border-left: 2px solid var(--yellow);
+        border-left: 2px solid var(--cyan);
         border-radius: 0;
     }
 }

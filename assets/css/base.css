@@ -1,10 +1,14 @@
 :root {
-    --ink: #101112;
-    --paper: #fafaf7;
-    --yellow: #ffd119;
+    /* Couleurs du logo et des liens de cge121.fr */
+    --blue: #222d80;
+    --yellow: #ffec00;
+    --cyan: #00aded;
+    --blue-hover: #4054b2;
+    --ink: #111;
+    --paper: #fff;
     --border: rgb(255 255 255 / 28%);
     --gutter: clamp(1.25rem, 5.55vw, 8rem);
-    --header-height: clamp(5.5rem, 11svh, 7.5rem);
+    --header-height: 5.25rem;
     --motion: 180ms ease;
     --bs-body-bg: var(--ink);
     --bs-body-color: var(--paper);
@@ -35,7 +39,7 @@ body :is(a, button):focus-visible {
 
 @media (max-width: 991.98px) {
     :root {
-        --header-height: 4.875rem;
+        --header-height: 4.5rem;
     }
 }
 
