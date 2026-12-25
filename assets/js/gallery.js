@@ -66,16 +66,25 @@
         });
     });
 
+    // Limiter le grossissement des petites photos d’archives.
+    image.addEventListener("load", () => {
+        image.style.maxWidth = image.naturalWidth * 2 + "px";
+        image.style.maxHeight = image.naturalHeight * 2 + "px";
+    });
+
     dialog.addEventListener("shown.bs.modal", centerThumbnail);
     dialog.addEventListener("hidden.bs.modal", () => opener.focus({ preventScroll: true }));
     prev.addEventListener("click", () => display(current - 1));
     next.addEventListener("click", () => display(current + 1));
 
     dialog.addEventListener("keydown", event => {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
         if (event.key === "ArrowRight") display(current + 1);
         if (event.key === "ArrowLeft") display(current - 1);
         if (event.key === "Home") display(0);
         if (event.key === "End") display(photos.length - 1);
+        if (strip.contains(event.target)) strip.children[current].focus({ preventScroll: true });
     });
 
     let origin = null;

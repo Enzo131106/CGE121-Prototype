@@ -264,6 +264,7 @@
 
 .reference-logos li {
     display: grid;
+    min-width: 0;
     flex: 0 0 calc(100% / 6);
     place-items: center;
     scroll-snap-align: start;
@@ -373,6 +374,7 @@
 
     .service-picture, .company-photo {
         min-height: 0;
+        width: 100%;
         aspect-ratio: 2;
     }
 
@@ -414,6 +416,7 @@
 
     .equipment-picture {
         grid-row: span 2;
+        width: 100%;
         aspect-ratio: 1;
     }
 

@@ -75,9 +75,9 @@
 
     // Le carrousel reprend au même endroit quand le visiteur revient en haut.
     const observer = new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
+        inView = entry.intersectionRatio >= .25;
         updatePlayback();
-    });
+    }, { threshold: .25 });
     observer.observe(hero);
 
     selectService(0);

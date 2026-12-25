@@ -15,6 +15,8 @@
     }
 
     document.querySelectorAll("a[data-service]").forEach(link => {
+        // Sans JavaScript, le lien HTML mène aux coordonnées de l’entreprise.
+        link.hash = form.id;
         link.addEventListener("click", () => {
             prestation.value = link.dataset.service;
             clearStatus();
