@@ -1,0 +1,47 @@
+/* Sans JavaScript, conserver les liens directs et les coordonnées. */
+.hero-controls,
+.site-header .navbar-toggler,
+.site-header .navbar-collapse,
+#devis,
+.map-links button,
+.sector-tabs,
+.scroll-logos,
+.service-picture {
+    display: none !important;
+}
+
+.services-layout, .contact-layout, .sites {
+    display: block;
+}
+
+.tab-content .tab-pane {
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.tab-pane::before {
+    content: attr(data-title);
+    display: block;
+    font-weight: 700;
+    padding-bottom: .75rem;
+    color: var(--blue);
+}
+
+.project-photos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-rows: auto;
+    aspect-ratio: auto;
+}
+
+.project-photos a, .project-photos a:first-child, .project-photos a[hidden] {
+    display: block !important;
+    grid-area: auto;
+    aspect-ratio: 2;
+}
+
+.project-photos a[hidden] {
+    display: flex !important;
+    align-items: center;
+    color: white;
+    padding: 1rem;
+}

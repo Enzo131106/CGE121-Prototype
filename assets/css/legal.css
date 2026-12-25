@@ -1,0 +1,27 @@
+header {
+    border-bottom: 1px solid var(--line);
+}
+
+nav {
+    min-height: var(--header-height);
+}
+
+.legal-text {
+    max-width: 46rem;
+    line-height: 1.75;
+}
+
+.legal-text h2 {
+    margin: 2rem 0 1rem;
+    font: 700 2rem / 1.1 "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+}
+
+.legal-text dd {
+    margin: 0 0 .75rem;
+}
+
+a {
+    color: var(--blue);
+    text-underline-offset: .2em;
+}

@@ -1,29 +1,30 @@
 "use strict";
 
 (() => {
-    const hero = document.querySelector("#metiers");
+    const hero = document.querySelector("#accueil");
     const heading = hero.querySelector(".hero-title");
     const titles = heading.querySelectorAll("span");
     const services = hero.querySelector(".hero-services");
     const toggle = hero.querySelector(".hero-toggle");
-    const email = document.querySelector("#email-devis");
+    const quote = hero.querySelector("[data-service]");
+    const servicesList = document.querySelectorAll(".service-list details");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const carousel = bootstrap.Carousel.getOrCreateInstance(hero, { interval: false, pause: false });
 
     const overlays = new Set();
     let autoplay = !motion.matches;
+    let inView = true;
 
     function selectService(index) {
         titles.forEach((title, position) => {
             title.hidden = position !== index;
         });
 
-        const subject = "Demande de devis – " + titles[index].textContent.trim();
-        email.search = "?subject=" + encodeURIComponent(subject);
+        quote.dataset.service = servicesList[index].id;
     }
 
     function updatePlayback() {
-        const playing = autoplay && !document.hidden && overlays.size === 0;
+        const playing = autoplay && inView && !document.hidden && overlays.size === 0;
         hero.classList.toggle("is-playing", playing);
         heading.setAttribute("aria-live", playing ? "off" : "polite");
         toggle.setAttribute("aria-label", playing
@@ -52,7 +53,7 @@
         }
     });
 
-    // Fermer un menu ou le devis ne doit pas annuler une pause demandée par le visiteur.
+    // Fermer un menu ou une galerie ne doit pas annuler une pause demandée par le visiteur.
     for (const component of ["modal", "collapse", "dropdown"]) {
         document.addEventListener("show.bs." + component, event => {
             overlays.add(event.target);
@@ -71,6 +72,13 @@
             updatePlayback();
         }
     });
+
+    // Le carrousel reprend au même endroit quand le visiteur revient en haut.
+    const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        updatePlayback();
+    });
+    observer.observe(hero);
 
     selectService(0);
     updatePlayback();

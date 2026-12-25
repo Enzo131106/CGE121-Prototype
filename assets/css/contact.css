@@ -1,0 +1,166 @@
+.contact-layout {
+    gap: clamp(2.5rem, 7vw, 8rem);
+    align-items: start;
+}
+
+.contact a:not(.btn) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.contact-phone {
+    display: block;
+    font: 700 clamp(2.2rem, 4vw, 5rem) / 1 "Barlow Condensed", sans-serif;
+    width: fit-content;
+}
+
+.contact-email {
+    display: inline-block;
+    font-size: clamp(1.25rem, 2.2vw, 2.25rem);
+    margin-top: .5rem;
+}
+
+.contact-details address {
+    margin-bottom: 0;
+}
+
+.contact-details p {
+    margin: 1.625rem 0 0;
+    line-height: 1.65;
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+}
+
+.contact-details p a {
+    font-weight: 700;
+}
+
+.map-links, .quote-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    margin-top: .75rem;
+}
+
+#plan iframe {
+    width: 100%;
+    margin-top: 1.25rem;
+    height: 18rem;
+    background: var(--paper);
+}
+
+.contact h3 {
+    margin-top: .375rem;
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 3.125vw, 4rem);
+}
+
+.contact form {
+    min-width: 0;
+}
+
+.contact label {
+    font-weight: 700;
+    font-size: .9375rem;
+}
+
+.contact label span {
+    font-size: .8125rem;
+    font-weight: 400;
+}
+
+.contact :is(input, select, textarea) {
+    display: block;
+    padding: .7rem .75rem;
+    width: 100%;
+    min-height: 3rem;
+    margin: .4rem 0 1.25rem;
+    background-color: var(--paper);
+    color: var(--ink);
+    border-radius: .125rem;
+    border: 0;
+}
+
+.contact select {
+    padding-right: 2.25rem;
+}
+
+.contact :is(input, select, textarea):focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.contact textarea {
+    resize: vertical;
+}
+
+.contact form p,
+#retour-devis {
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+#retour-devis:not(:empty) {
+    margin-top: 1rem;
+    color: var(--yellow);
+}
+
+.site-footer {
+    padding-block: 2rem;
+    font-size: .9rem;
+}
+
+.site-footer .page-width {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+}
+
+.site-footer a {
+    color: var(--blue);
+    text-underline-offset: .25em;
+}
+
+.site-footer p {
+    margin: 0 auto 0 0;
+}
+
+.up-link {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+
+@media (max-width: 767.98px) {
+    .site-footer .page-width {
+        display: grid;
+        grid-template-columns: 1fr auto;
+    }
+
+    .site-footer p {
+        grid-column: span 2;
+    }
+
+    .up-link {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .quote-actions .site-button {
+        justify-content: center;
+        width: 100%;
+        padding: .875rem .5rem;
+    }
+}

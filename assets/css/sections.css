@@ -1,0 +1,492 @@
+/* Métiers */
+.services-layout,
+.company,
+.contact-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+}
+
+.services-layout {
+    gap: clamp(2.5rem, 7vw, 9rem);
+}
+
+.service-list details {
+    border-top: 1px solid var(--line);
+}
+
+.service-list details:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.service-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: clamp(1.125rem, 1.75vw, 2rem);
+    list-style: none;
+    font: 700 clamp(1.5rem, 2.2vw, 2.625rem) / 1.1 "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+}
+
+.service-list summary::-webkit-details-marker {
+    display: none;
+}
+
+.service-list summary::after {
+    content: "";
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background:
+        linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+        linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+
+.service-list [open] summary::after {
+    height: 2px;
+}
+
+.service-list [open] summary,
+.service-list summary:hover,
+.service-list .text-link {
+    color: var(--blue);
+}
+
+.service-list p,
+.company-content p {
+    max-width: 55ch;
+    line-height: 1.7;
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+}
+
+.service-list p {
+    margin-bottom: .5rem;
+}
+
+.service-list .text-link {
+    margin-bottom: 1.125rem;
+}
+
+.service-picture {
+    position: relative;
+    align-self: stretch;
+    min-height: clamp(26rem, 37vw, 45rem);
+    background-color: var(--blue);
+}
+
+.service-picture img,
+.company-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.service-picture img {
+    opacity: 0;
+    transition: opacity .38s ease;
+}
+
+.service-picture img:first-child,
+.service-picture img.is-visible {
+    opacity: 1;
+}
+
+/* Réalisations */
+.projects, .company, .contact {
+    background: var(--blue);
+    color: var(--paper);
+}
+
+:is(.projects, .company, .contact) .section-title {
+    color: inherit;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.75rem, 3.6vw, 4.5rem);
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.section-heading .icon,
+.company .icon,
+.map-links .icon {
+    color: var(--yellow);
+}
+
+.project-photos {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: clamp(.5rem, 1.2vw, 1.5rem);
+    aspect-ratio: 2.5;
+}
+
+.project-photos a:first-child {
+    grid-row: span 2;
+}
+
+.project-photos a,
+.equipment-picture {
+    display: block;
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: var(--ink);
+}
+
+.project-photos img,
+.equipment-picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-photos .icon,
+.equipment-picture .icon {
+    position: absolute;
+    bottom: .875rem;
+    right: .875rem;
+    padding: .5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    background-color: rgb(0 0 0 / 60%);
+    color: white;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-photos img, .equipment-picture img {
+        transition: transform .45s ease-out;
+    }
+
+    .project-photos a:hover img,
+    .equipment-picture:hover img {
+        transform: scale(1.04);
+    }
+}
+
+/* Références */
+.sites {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 8%;
+}
+
+.sector-tab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .75rem 0;
+    gap: 1rem;
+    background: none;
+    border: 0;
+    color: #565b66;
+    font-weight: 700;
+    text-align: left;
+    font-size: clamp(1rem, 1.48vw, 1.5rem);
+}
+
+.sector-tab .icon {
+    opacity: 0;
+}
+
+.sector-tab.active .icon {
+    opacity: 1;
+}
+
+.sector-tab.active, .sector-tab:hover {
+    color: var(--blue);
+}
+
+.site-list,
+.reference-logos ul,
+.equipment-grid ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: 1.25rem;
+}
+
+.site-list li:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.site-list strong {
+    font-size: clamp(1.125rem, 1.55vw, 1.75rem);
+}
+
+.site-list span {
+    text-align: right;
+    color: #494e55;
+}
+
+.reference-logos {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: clamp(2rem, 4vw, 5rem);
+    margin-top: clamp(2.25rem, 4vw, 5rem);
+    border-top: 1px solid var(--line);
+}
+
+.reference-logos ul {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+}
+
+.reference-logos ul::-webkit-scrollbar {
+    display: none;
+}
+
+.reference-logos li {
+    display: grid;
+    flex: 0 0 calc(100% / 6);
+    place-items: center;
+    scroll-snap-align: start;
+}
+
+.reference-logos img {
+    width: 73%;
+    max-width: 10.5rem;
+    height: clamp(3rem, 5vw, 5rem);
+    object-fit: contain;
+}
+
+.scroll-logos {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--blue);
+}
+
+.scroll-logos:disabled {
+    opacity: .3;
+}
+
+/* Entreprise et matériel */
+.company {
+    grid-template-columns: 55% 45%;
+    max-width: 160rem;
+    margin-inline: auto;
+    background: var(--ink);
+}
+
+.company-photo {
+    position: relative;
+    align-self: stretch;
+    min-height: 34vw;
+}
+
+.company-photo img {
+    object-position: 50% 40%;
+}
+
+.company-content {
+    padding: clamp(3rem, 6vw, 8rem) var(--gutter);
+}
+
+.company-content h2 {
+    margin-bottom: 2rem;
+}
+
+.company-content .text-link {
+    margin-top: .5rem;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.8vw, 4rem);
+}
+
+.equipment-picture {
+    aspect-ratio: 1.45;
+}
+
+.equipment-grid h3,
+.contact h3 {
+    font: 700 clamp(1.6rem, 2.4vw, 3rem) / 1.06 "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+    margin: 1.5rem 0;
+}
+
+.equipment-grid li {
+    border-top: 1px solid var(--line);
+}
+
+.equipment-grid li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding-block: .875rem;
+    line-height: 1.45;
+}
+
+.equipment-grid li a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.equipment-grid li .icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--blue);
+}
+
+@media (max-width: 991.98px) {
+    .services-layout, .company, .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .service-picture, .company-photo {
+        min-height: 0;
+        aspect-ratio: 2;
+    }
+
+    .company-content {
+        padding-block: var(--block-space);
+    }
+
+    .company-content p, .service-list p {
+        max-width: 65ch;
+    }
+
+    .sites {
+        gap: 4%;
+    }
+
+    .site-list li {
+        display: grid;
+    }
+
+    .site-list span {
+        text-align: left;
+    }
+
+    .reference-logos li {
+        flex-basis: 25%;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+    }
+
+    .equipment-grid article {
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        grid-template-rows: auto 1fr;
+        gap: 1.25rem 2rem;
+    }
+
+    .equipment-picture {
+        grid-row: span 2;
+        aspect-ratio: 1;
+    }
+
+    .equipment-grid h3 {
+        margin: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .sites {
+        display: block;
+    }
+
+    .sector-tabs.nav {
+        display: none;
+    }
+
+    .sector-picker {
+        display: block;
+        width: 100%;
+        padding: .875rem 2.5rem .875rem .875rem;
+        border: 1px solid var(--blue);
+        color: var(--blue);
+        background-color: var(--paper);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        border-radius: 0;
+    }
+
+    .reference-logos {
+        gap: 0;
+    }
+
+    .reference-logos li {
+        flex-basis: calc(100% / 3);
+    }
+
+    .project-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 2fr 1fr;
+        aspect-ratio: 1.03;
+    }
+
+    .project-photos a:first-child {
+        grid-row: auto;
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .service-picture, .company-photo {
+        aspect-ratio: 1.45;
+    }
+
+    .equipment-grid article {
+        display: block;
+    }
+
+    .equipment-picture {
+        aspect-ratio: 1.7;
+    }
+
+    .equipment-grid h3 {
+        margin-block: 1.25rem;
+    }
+
+    .reference-logos li {
+        flex-basis: 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-picture img {
+        transition: none;
+    }
+}

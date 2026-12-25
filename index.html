@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CGE121 | Prototype non officiel</title>
+    <title>CGE121 · Électricité et tirage de câbles à Nérac | Prototype non officiel</title>
     <meta name="description" content="Prototype non officiel du site de CGE121, entreprise de tirage de câbles et d’électricité industrielle et tertiaire à Nérac.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
@@ -15,6 +15,7 @@
         object-src 'none';
         base-uri 'none';
         form-action 'none';
+        frame-src https://maps.google.com https://www.google.com;
     ">
 
     <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/icons/favicon-c121.svg">
@@ -22,20 +23,28 @@
     <link rel="preload" as="image" href="./assets/images/tirage-cables.webp" fetchpriority="high">
 
     <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="./assets/css/fonts.css">
-    <link rel="stylesheet" href="./assets/css/base.css?v=121817eb">
-    <link rel="stylesheet" href="./assets/css/navigation.css?v=0fe9d0dc">
-    <link rel="stylesheet" href="./assets/css/hero.css?v=1115994b">
+    <link rel="stylesheet" href="./assets/css/fonts.css?v=d60147ba">
+    <link rel="stylesheet" href="./assets/css/base.css?v=853fea71">
+    <link rel="stylesheet" href="./assets/css/navigation.css?v=9ce43c07">
+    <link rel="stylesheet" href="./assets/css/hero.css?v=1ee00782">
+    <link rel="stylesheet" href="./assets/css/sections.css?v=843d37fa">
+    <link rel="stylesheet" href="./assets/css/gallery.css?v=d13a2b37">
+    <link rel="stylesheet" href="./assets/css/contact.css?v=5bf3835e">
+    <noscript><link rel="stylesheet" href="./assets/css/no-script.css?v=03592d9c"></noscript>
 
     <script defer src="./vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script defer src="./assets/js/navigation.js"></script>
-    <script defer src="./assets/js/hero.js?v=0fe0ddfc"></script>
+    <script defer src="./assets/js/navigation.js?v=f45f0073"></script>
+    <script defer src="./assets/js/hero.js?v=5f9d43fb"></script>
+    <script defer src="./assets/js/sections.js?v=bfde5f64"></script>
+    <script defer src="./assets/js/gallery.js?v=0e64be6e"></script>
+    <script defer src="./assets/js/contact.js?v=3702c3ce"></script>
 </head>
 
 <body>
+    <a class="skip-link visually-hidden-focusable" href="#metiers">Passer à la présentation des métiers</a>
     <header class="site-header">
         <nav class="navbar navbar-expand-lg container-fluid page-width" aria-label="Principale">
-            <a class="navbar-brand" href="./" aria-label="CGE121, accueil">
+            <a class="navbar-brand" href="#accueil" aria-label="CGE121, accueil">
                 <img src="./assets/icons/logo-cge121.png" alt="CGE121 – Électricité Générale" width="126" height="40">
             </a>
 
@@ -47,28 +56,22 @@
             <div class="collapse navbar-collapse" id="navigation">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="./" aria-current="page">Accueil</a>
+                        <a class="nav-link" href="#accueil" aria-current="location">Accueil</a>
                     </li>
                     <li class="nav-item dropdown">
                         <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Nos métiers
+                            <span>Nos métiers</span>
                         </button>
                         <ul class="dropdown-menu">
-                            <li><button class="dropdown-item" type="button" data-bs-target="#metiers" data-bs-slide-to="0">Tirage de câbles</button></li>
-                            <li><button class="dropdown-item" type="button" data-bs-target="#metiers" data-bs-slide-to="1">Électricité industrielle</button></li>
-                            <li><button class="dropdown-item" type="button" data-bs-target="#metiers" data-bs-slide-to="2">Pose d’éclairage</button></li>
+                            <li><a class="dropdown-item" href="#tirage-de-cables">Tirage de câbles</a></li>
+                            <li><a class="dropdown-item" href="#electricite">Électricité industrielle et tertiaire</a></li>
+                            <li><a class="dropdown-item" href="#eclairage">Pose d’éclairage</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="https://cge121.fr/#:~:text=NOS%20REALISATIONS" target="_blank" rel="noopener">
-                            Réalisations<span class="visually-hidden"> sur le site officiel (nouvel onglet)</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="https://cge121.fr/#:~:text=Cr%C3%A9%C3%A9%20en%202017" target="_blank" rel="noopener">
-                            L’entreprise<span class="visually-hidden"> sur le site officiel (nouvel onglet)</span>
-                        </a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#realisations">Réalisations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#entreprise">L’entreprise</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#materiel">Matériel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
 
@@ -82,7 +85,7 @@
     </header>
 
     <main>
-        <section id="metiers" class="hero-section carousel slide carousel-fade d-flex flex-column"
+        <section id="accueil" class="hero-section carousel slide carousel-fade d-flex flex-column"
             aria-label="Les métiers de CGE121" aria-roledescription="carrousel">
             <div class="carousel-inner hero-images" aria-hidden="true">
                 <div class="carousel-item active">
@@ -102,8 +105,7 @@
                     <span hidden>Électricité<br> industrielle</span>
                     <span hidden>Pose<br> d’éclairage</span>
                 </h1>
-                <a class="hero-button btn d-inline-flex align-items-center" href="mailto:cge.121@orange.fr?subject=Demande%20de%20devis"
-                    data-bs-toggle="modal" data-bs-target="#devis" aria-haspopup="dialog">
+                <a class="hero-button btn site-button" href="#contact" data-service="tirage-de-cables">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M13.5 2.5H5v19h14v-14ZM13 3v5h5.5M9 12h6m-6 4h4"/>
                     </svg>
@@ -113,22 +115,22 @@
 
             <div class="hero-controls container-fluid page-width d-flex align-items-center">
                 <div class="carousel-indicators hero-services" role="group" aria-label="Choisir un métier">
-                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="0" class="active"
+                    <button type="button" data-bs-target="#accueil" data-bs-slide-to="0" class="active"
                         aria-current="true">
                         <img src="./assets/images/tirage-cables.webp" alt="" width="80" height="48">
                         <span>Tirage de<br class="d-md-none"> câbles</span>
                     </button>
-                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="1">
+                    <button type="button" data-bs-target="#accueil" data-bs-slide-to="1">
                         <img src="./assets/images/electricite.webp" alt="" width="80" height="48" fetchpriority="low">
                         <span>Électricité<br class="d-md-none"> industrielle</span>
                     </button>
-                    <button type="button" data-bs-target="#metiers" data-bs-slide-to="2">
+                    <button type="button" data-bs-target="#accueil" data-bs-slide-to="2">
                         <img src="./assets/images/eclairage.webp" alt="" width="80" height="48" fetchpriority="low">
                         <span>Pose<br class="d-md-none"> d’éclairage</span>
                     </button>
                 </div>
                 <div class="hero-playback d-flex align-items-center">
-                    <button class="hero-control d-none d-sm-grid" type="button" data-bs-target="#metiers" data-bs-slide="prev" aria-label="Métier précédent">
+                    <button class="hero-control d-none d-sm-grid" type="button" data-bs-target="#accueil" data-bs-slide="prev" aria-label="Métier précédent">
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
                     </button>
                     <button class="hero-control hero-toggle" type="button" aria-label="Lancer le défilement automatique">
@@ -137,28 +139,353 @@
                             <path class="pause-icon" d="M5.5 4h4.5v16H5.5zM14 4h4.5v16H14z"/>
                         </svg>
                     </button>
-                    <button class="hero-control d-none d-sm-grid" type="button" data-bs-target="#metiers" data-bs-slide="next" aria-label="Métier suivant">
+                    <button class="hero-control d-none d-sm-grid" type="button" data-bs-target="#accueil" data-bs-slide="next" aria-label="Métier suivant">
                         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
                     </button>
                 </div>
             </div>
         </section>
 
-        <div class="modal fade" id="devis" tabindex="-1" aria-labelledby="devis-title" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-                    <h2 id="devis-title">Demander un devis</h2>
-                    <p>Indiquez le lieu du chantier, les travaux à prévoir et la date d’intervention souhaitée.</p>
-                    <address class="d-flex flex-column align-items-start">
-                        <a id="email-devis" href="mailto:cge.121@orange.fr">cge.121@orange.fr</a>
-                        <a href="tel:+33553979637">05 53 97 96 37</a>
-                    </address>
-                    <small>Prototype non officiel. Ces coordonnées sont celles de <a href="https://cge121.fr/">CGE121</a>.</small>
+        <section class="section-pad" id="metiers" aria-labelledby="titre-metiers">
+            <div class="page-width container-fluid services-layout">
+                <div>
+                    <h2 class="section-title" id="titre-metiers">Nos métiers</h2>
+                    <div class="service-list">
+                        <details name="metier" id="tirage-de-cables" open>
+                            <summary>Tirage de câbles</summary>
+                            <p>CGE121 pose les chemins de câbles, déroule les tourets et tire les câbles de puissance et de communication. Les équipes assurent aussi la fixation des câbles sur les supports.</p>
+                            <a class="text-link" href="#contact" data-service="tirage-de-cables">Demander un devis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                        </details>
+                        <details name="metier" id="electricite">
+                            <summary>Électricité industrielle et tertiaire</summary>
+                            <p>CGE121 réalise les travaux d’électricité générale dans les ateliers, les commerces et les établissements de santé. Les électriciens installent les réseaux et raccordent les câbles aux tableaux électriques.</p>
+                            <a class="text-link" href="#contact" data-service="electricite">Demander un devis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                        </details>
+                        <details name="metier" id="eclairage">
+                            <summary>Pose d’éclairage</summary>
+                            <p>Les équipes posent et raccordent les luminaires dans les locaux industriels et tertiaires. Elles utilisent des nacelles ou des plateformes pour les interventions en hauteur.</p>
+                            <a class="text-link" href="#contact" data-service="eclairage">Demander un devis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                        </details>
+                    </div>
+                </div>
+                <div class="service-picture">
+                    <img src="./assets/images/materiel/derouleuse.webp" alt="Dérouleuse sur remorque" width="1440" height="965" loading="lazy" decoding="async" data-picture="tirage-de-cables">
+                    <img src="./assets/images/chantiers/armoire.webp" alt="Raccordement des câbles dans une armoire électrique" width="720" height="360" loading="lazy" decoding="async" data-picture="electricite">
+                    <img src="./assets/images/chantiers/plafond.webp" alt="Réseaux suspendus dans un bâtiment en travaux" width="720" height="360" loading="lazy" decoding="async" data-picture="eclairage">
                 </div>
             </div>
-        </div>
+        </section>
+
+        <section class="projects section-pad" id="realisations" aria-labelledby="titre-realisations">
+            <div class="container-fluid page-width">
+                <div class="section-heading">
+                    <h2 class="section-title" id="titre-realisations">Nos réalisations</h2>
+                    <a class="text-link" href="./assets/images/chantiers/colonne.webp" data-open-gallery="chantiers">Voir les 14 photos <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></a>
+                </div>
+                <div class="project-photos" data-gallery="chantiers" aria-label="Photos de chantier" role="group">
+                    <a href="./assets/images/chantiers/colonne.webp" aria-label="Agrandir · Cheminement vertical des câbles">
+                        <img src="./assets/images/chantiers/colonne.webp" alt="Cheminement vertical des câbles" width="720" height="360" loading="lazy" decoding="async">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                    </a>
+                    <a href="./assets/images/chantiers/virage-vdi.webp" aria-label="Agrandir · Changement de direction d’un réseau VDI">
+                        <img src="./assets/images/chantiers/virage-vdi.webp" alt="Changement de direction d’un réseau VDI" width="720" height="360" loading="lazy" decoding="async">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                    </a>
+                    <a href="./assets/images/chantiers/armoire.webp" aria-label="Agrandir · Raccordement des câbles dans une armoire électrique">
+                        <img src="./assets/images/chantiers/armoire.webp" alt="Raccordement des câbles dans une armoire électrique" width="720" height="360" loading="lazy" decoding="async">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                    </a>
+                    <a href="./assets/images/chantiers/chemin-perfore.webp" hidden>Câbles fixés sur un chemin métallique perforé</a>
+                    <a href="./assets/images/chantiers/courbe.webp" hidden>Pose des câbles en courbe</a>
+                    <a href="./assets/images/chantiers/passage-mural.webp" hidden>Passage de câbles le long d’un mur</a>
+                    <a href="./assets/images/chantiers/fixations.webp" hidden>Fixation des câbles sur les traverses</a>
+                    <a href="./assets/images/chantiers/chemin-vdi.webp" hidden>Chemin de câbles et réserves de longueur</a>
+                    <a href="./assets/images/chantiers/connexions.webp" hidden>Détail des connexions de puissance</a>
+                    <a href="./assets/images/chantiers/plafond.webp" hidden>Réseaux suspendus dans un bâtiment en travaux</a>
+                    <a href="./assets/images/chantiers/suspentes.webp" hidden>Installation des supports en plafond</a>
+                    <a href="./assets/images/chantiers/tourets.webp" hidden>Câbles enroulés sur des tourets</a>
+                    <a href="./assets/images/chantiers/reperage.webp" hidden>Repérage des câbles par couleur</a>
+                    <a href="./assets/images/chantiers/reseaux.webp" hidden>Passage de réseaux en tranchée</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad references" id="references" aria-labelledby="titre-references">
+            <div class="container-fluid page-width">
+                <h2 class="section-title" id="titre-references">Nos références</h2>
+                <div class="sites">
+                    <div class="sector-tabs nav flex-column" role="tablist" aria-label="Chantiers par secteur" aria-orientation="vertical">
+                        <button class="sector-tab active" type="button" role="tab" id="secteur-0"
+                            data-bs-toggle="tab" data-bs-target="#sites-0" aria-controls="sites-0" aria-selected="true">
+                            Grande distribution <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <button class="sector-tab" type="button" role="tab" id="secteur-1"
+                            data-bs-toggle="tab" data-bs-target="#sites-1" aria-controls="sites-1" aria-selected="false">
+                            Agroalimentaire <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <button class="sector-tab" type="button" role="tab" id="secteur-2"
+                            data-bs-toggle="tab" data-bs-target="#sites-2" aria-controls="sites-2" aria-selected="false">
+                            Aéronautique <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <button class="sector-tab" type="button" role="tab" id="secteur-3"
+                            data-bs-toggle="tab" data-bs-target="#sites-3" aria-controls="sites-3" aria-selected="false">
+                            Santé <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <button class="sector-tab" type="button" role="tab" id="secteur-4"
+                            data-bs-toggle="tab" data-bs-target="#sites-4" aria-controls="sites-4" aria-selected="false">
+                            Papeterie <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <button class="sector-tab" type="button" role="tab" id="secteur-5"
+                            data-bs-toggle="tab" data-bs-target="#sites-5" aria-controls="sites-5" aria-selected="false">
+                            Métallurgie <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                        <button class="sector-tab" type="button" role="tab" id="secteur-6"
+                            data-bs-toggle="tab" data-bs-target="#sites-6" aria-controls="sites-6" aria-selected="false">
+                            Autres secteurs <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="sites-0" role="tabpanel" data-title="Grande distribution" aria-labelledby="secteur-0" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Cultura</strong><span>Rivesaltes (66)</span></li>
+                                <li><strong>Intermarché</strong><span>Auch (32) et La Réole (33)</span></li>
+                                <li><strong>Plateforme Lidl</strong><span>Cestas (33)</span></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="sites-1" role="tabpanel" data-title="Agroalimentaire" aria-labelledby="secteur-1" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Délice d’Auzan</strong><span>Castelnau-d’Auzan (32)</span></li>
+                                <li><strong>Danival</strong><span>Andiran (47)</span></li>
+                                <li><strong>VG Bio</strong><span>Saint-Arroman (32)</span></li>
+                                <li><strong>Ronsard</strong><span>Losse (40)</span></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="sites-2" role="tabpanel" data-title="Aéronautique" aria-labelledby="secteur-2" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Équip’Aéro Industrie</strong><span>L’Isle-Jourdain (32)</span></li>
+                                <li><strong>JCB Aero</strong><span>Auch (32)</span></li>
+                                <li><strong>ArianeGroup – Captieux</strong><span>Saint-Médard-en-Jalles (33)</span></li>
+                                <li><strong>Airbus</strong><span>Toulouse (31)</span></li>
+                                <li><strong>Dassault</strong><span>Mérignac (33)</span></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="sites-3" role="tabpanel" data-title="Santé" aria-labelledby="secteur-3" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Polyclinique du Tondu</strong><span>Floirac (33)</span></li>
+                                <li><strong>Centre hospitalier Agen-Nérac</strong><span>Lot-et-Garonne (47)</span></li>
+                                <li><strong>Centre hospitalier de Mont-de-Marsan</strong><span>Mont-de-Marsan (40)</span></li>
+                                <li><strong>Hôpital Bagatelle</strong><span>Talence (33)</span></li>
+                                <li><strong>Centre de l’arthrose</strong><span>Mérignac (33)</span></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="sites-4" role="tabpanel" data-title="Papeterie" aria-labelledby="secteur-4" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Corenso</strong><span>Moulin-Neuf (24)</span></li>
+                                <li><strong>Papeterie de Bègles</strong><span>Bègles (33)</span></li>
+                                <li><strong>Smurfit Kappa</strong><span>Biganos (33)</span></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="sites-5" role="tabpanel" data-title="Métallurgie" aria-labelledby="secteur-5" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Babcock Wanson</strong><span>Nérac (47)</span></li>
+                                <li><strong>Getrag Ford</strong><span>Blanquefort (33)</span></li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="sites-6" role="tabpanel" data-title="Autres secteurs" aria-labelledby="secteur-6" tabindex="0">
+                            <ul class="site-list">
+                                <li><strong>Genko</strong><span>Bordeaux (33)</span></li>
+                                <li><strong>Club des Marques SAS</strong><span>Villeneuve-de-Marsan (40)</span></li>
+                                <li><strong>Enedis</strong><span>Béziers (34)</span></li>
+                                <li><strong>Optimum</strong><span>Le Passage (47)</span></li>
+                                <li><strong>Righini</strong><span>Tonneins (47)</span></li>
+                                <li><strong>Orange – Château d’eau</strong><span>Bordeaux (33)</span></li>
+                                <li><strong>Keyor</strong><span>Bazas (33)</span></li>
+                                <li><strong>Bibliothèque Mériadeck</strong><span>Bordeaux (33)</span></li>
+                                <li><strong>GAE Borderouge</strong><span>Toulouse (31)</span></li>
+                                <li><strong>Transport SATAR</strong><span>Samazan (47)</span></li>
+                                <li><strong>Dejean Logistique</strong><span>Montbartier (82)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="reference-logos" role="group" aria-label="Entreprises de référence">
+                    <button class="scroll-logos" type="button" aria-label="Logos précédents" aria-controls="logos" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+                    <ul id="logos" tabindex="0" aria-label="Logos des entreprises">
+                        <li><img src="./assets/images/references/spie.webp" alt="SPIE" width="180" height="79" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/airbus.webp" alt="Airbus" width="244" height="55" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/fauche.webp" alt="Fauché" width="197" height="155" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/ineo.webp" alt="ENGIE Ineo" width="139" height="72" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/eiffage.webp" alt="Eiffage Énergie" width="292" height="81" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/cegelec.webp" alt="Cegelec" width="230" height="87" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/sertelec.webp" alt="Sertelec Cotrelec" width="175" height="46" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/htms.webp" alt="HTMS Groupe EDF" width="200" height="71" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/brunet.webp" alt="Brunet" width="380" height="110" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/axima.webp" alt="ENGIE Axima" width="118" height="62" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/chatenet.webp" alt="Chatenet" width="158" height="89" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/gascogne.webp" alt="Gascogne Technologie" width="208" height="73" loading="lazy" decoding="async"></li>
+                        <li><img src="./assets/images/references/lafon.webp" alt="Lafon Électricité" width="186" height="70" loading="lazy" decoding="async"></li>
+                    </ul>
+                    <button class="scroll-logos" type="button" aria-label="Logos suivants" aria-controls="logos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="company" id="entreprise" aria-labelledby="titre-entreprise">
+            <div class="company-photo">
+                <img src="./assets/images/entreprise/nerac.webp" alt="Les véhicules de CGE121 devant les locaux de Nérac" width="2048" height="996" loading="lazy" decoding="async">
+            </div>
+            <div class="company-content">
+                <h2 class="section-title" id="titre-entreprise">L’entreprise</h2>
+                <p>Depuis 2017, CGE121 intervient sur les chantiers d’électricité industrielle et tertiaire du Grand Sud.</p>
+                <p>Basée à Nérac, dans le Lot-et-Garonne, l’équipe de Marco Machado Camilo se déplace notamment dans les usines, les commerces et les hôpitaux.</p>
+                <a class="text-link" href="#contact">Nous contacter <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+            </div>
+        </section>
+
+        <section class="equipment section-pad" id="materiel" aria-labelledby="titre-materiel">
+            <div class="container-fluid page-width">
+                <h2 class="section-title" id="titre-materiel">Notre matériel</h2>
+                <div class="equipment-grid">
+                    <article>
+                        <a class="equipment-picture" href="./assets/images/materiel/chandelles-touret.webp" data-open-gallery="materiel-0" aria-label="Agrandir · Touret sur chandelles freinées">
+                            <img src="./assets/images/materiel/chandelles-touret.webp" alt="Touret sur chandelles freinées" width="622" height="1280" loading="lazy" decoding="async">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                        </a>
+                        <h3>Déroulage et guidage</h3>
+                        <ul data-gallery="materiel-0" aria-label="Déroulage et guidage">
+                            <li><a href="./assets/images/materiel/derouleuse.webp">Dérouleuse sur remorque <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/chandelles-touret.webp">Touret sur chandelles freinées <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/chandelles-freinees.webp">Chandelles freinées <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/tirage.webp">Matériel de tirage de câbles <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/galets.webp">Galets de guidage <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                        </ul>
+                    </article>
+                    <article>
+                        <a class="equipment-picture" href="./assets/images/materiel/treuil-lem.webp" data-open-gallery="materiel-1" aria-label="Agrandir · Treuil LEM">
+                            <img src="./assets/images/materiel/treuil-lem.webp" alt="Treuil LEM" width="622" height="1280" loading="lazy" decoding="async">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                        </a>
+                        <h3>Treuils de tirage</h3>
+                        <ul data-gallery="materiel-1" aria-label="Treuils de tirage">
+                            <li><a href="./assets/images/materiel/treuil-lem.webp">Treuil LEM <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/treuil-cabestan.webp">Treuil cabestan <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/treuil-portable.webp">Treuil cabestan portable <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/treuil-thermique.webp">Treuil thermique <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                        </ul>
+                    </article>
+                    <article>
+                        <a class="equipment-picture" href="./assets/images/materiel/nacelle-atelier.webp" data-open-gallery="materiel-2" aria-label="Agrandir · Nacelle élévatrice">
+                            <img src="./assets/images/materiel/nacelle-atelier.webp" alt="Nacelle élévatrice" width="1440" height="1274" loading="lazy" decoding="async">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                        </a>
+                        <h3>Travail en hauteur</h3>
+                        <ul data-gallery="materiel-2" aria-label="Travail en hauteur">
+                            <li><a href="./assets/images/materiel/nacelle-ciseaux.webp">Nacelle à ciseaux sur remorque <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/nacelle-compacte.webp">Nacelle compacte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/nacelle-toucan.webp">Nacelle Toucan sur remorque <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/nacelle-atelier.webp">Nacelle élévatrice <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/escabeau.webp">Escabeau à plateforme <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/plateforme.webp">Plateforme roulante modulable <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                            <li><a href="./assets/images/materiel/echafaudage.webp">Échafaudage roulant <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section-pad" id="contact" aria-labelledby="titre-contact">
+            <div class="container-fluid page-width">
+                <div class="contact-layout">
+                    <div class="contact-details">
+                        <h2 class="section-title" id="titre-contact">Contact</h2>
+                        <address>
+                            <a class="contact-phone" href="tel:+33553979637">05 53 97 96 37</a>
+                            <a class="contact-email" href="mailto:cge.121@orange.fr">cge.121@orange.fr</a>
+                            <p>Marco Machado Camilo, président<br>
+                                <a href="tel:+33687621931">06 87 62 19 31</a>
+                            </p>
+                            <p>CGE121<br>Zone industrielle de Larrousset<br>47600 Nérac</p>
+                        </address>
+                        <div class="map-links">
+                            <button type="button" class="text-link" aria-expanded="false" aria-controls="plan" title="Afficher la carte Google Maps">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> <span>Voir le plan</span>
+                            </button>
+                            <a class="text-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=CGE121%2C+Larrousset%2C+47600+N%C3%A9rac" target="_blank" rel="noopener noreferrer">
+                                Itinéraire <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                            </a>
+                        </div>
+                        <div id="plan" hidden>
+                            <iframe title="Localisation de CGE121 à Nérac" referrerpolicy="no-referrer"
+                                data-src="https://maps.google.com/maps?iwloc=near&amp;output=embed&amp;q=Cge+121+47600&amp;t=m&amp;z=16"></iframe>
+                        </div>
+                    </div>
+                    <form id="devis" aria-labelledby="titre-devis">
+                        <h3 id="titre-devis">Demande de devis</h3>
+                        <label for="prestation">Travaux à prévoir</label>
+                        <select id="prestation" name="prestation" class="form-select" required>
+                            <option value="">Choisir un métier</option>
+                            <option value="tirage-de-cables">Tirage de câbles</option>
+                            <option value="electricite">Électricité industrielle et tertiaire</option>
+                            <option value="eclairage">Pose d’éclairage</option>
+                            <option value="autre">Plusieurs métiers ou autre demande</option>
+                        </select>
+                        <div class="row gx-4">
+                            <div class="col-sm-6">
+                                <label for="lieu">Lieu du chantier</label>
+                                <input name="lieu" type="text" id="lieu" maxlength="100" required pattern=".*\S.*">
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="periode">Période <span>(facultatif)</span></label>
+                                <input name="periode" type="text" id="periode" maxlength="80">
+                            </div>
+                        </div>
+                        <label for="travaux">Description des travaux</label>
+                        <textarea name="travaux" id="travaux" rows="3" maxlength="700" required></textarea>
+                        <p id="aide-devis">La demande s’ouvre dans votre messagerie. Aucun message n’est envoyé depuis ce prototype.</p>
+                        <div class="quote-actions">
+                            <button type="submit" class="btn site-button" aria-describedby="aide-devis">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm1 1 9 7 9-7"/></svg> Ouvrir ma messagerie
+                            </button>
+                            <button type="button" class="text-link" id="copier"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h11"/></svg> Copier le texte</button>
+                        </div>
+                        <div id="retour-devis" role="status"></div>
+                        <textarea id="brouillon" rows="7" aria-label="Demande de devis à copier" readonly hidden></textarea>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container-fluid page-width">
+            <a href="#accueil" class="footer-logo" aria-label="CGE121, accueil">
+                <img src="./assets/icons/logo-cge121.png" alt="CGE121" width="126" height="40">
+            </a>
+            <p>Prototype non officiel · <a href="https://cge121.fr/">Site officiel de CGE121</a></p>
+            <a href="./accueil/mentions-legales/">Mentions légales</a>
+            <a class="up-link" href="#accueil" aria-label="Haut de page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+        </div>
+    </footer>
+
+    <div class="modal fade gallery" id="galerie" tabindex="-1" aria-labelledby="galerie-titre" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="gallery-top">
+                    <h2 id="galerie-titre"></h2>
+                    <button class="hero-control" type="button" aria-label="Fermer la galerie" data-bs-dismiss="modal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+                </div>
+                <div class="gallery-stage">
+                    <button class="hero-control" type="button" aria-label="Photo précédente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+                    <figure>
+                        <img src="./assets/images/chantiers/colonne.webp" alt="" loading="lazy">
+                        <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+                    </figure>
+                    <button class="hero-control" type="button" aria-label="Photo suivante"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+                </div>
+                <div class="gallery-strip" role="group" aria-label="Choisir une photo"></div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>

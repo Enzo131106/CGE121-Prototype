@@ -1,0 +1,144 @@
+.gallery .modal-content {
+    padding: 1.25rem clamp(1rem, 3vw, 4rem);
+    background-color: #101117;
+    color: var(--paper);
+    gap: 1rem;
+    overflow-y: auto;
+}
+
+.gallery-top, .gallery-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.gallery-top h2 {
+    margin: 0;
+    font: 700 clamp(1.5rem, 2.5vw, 2.5rem) / 1 "Barlow Condensed", sans-serif;
+    text-transform: uppercase;
+}
+
+.gallery .hero-control {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+.gallery-stage {
+    flex: 1;
+    min-height: 0;
+    touch-action: pan-y pinch-zoom;
+}
+
+.gallery figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    gap: 1.25rem;
+}
+
+.gallery figure img {
+    min-height: 0;
+    flex: 1;
+    width: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.gallery figcaption {
+    text-align: center;
+    line-height: 1.4;
+}
+
+.gallery figcaption span {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    color: var(--yellow);
+    margin-right: 1rem;
+    font-weight: 700;
+}
+
+.gallery-strip {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    flex: none;
+    padding: .75rem;
+    scrollbar-width: thin;
+    scrollbar-color: #888 transparent;
+}
+
+.gallery-strip button {
+    background: transparent;
+    width: clamp(3.75rem, 6vw, 6rem);
+    height: clamp(3rem, 4vw, 4rem);
+    padding: 0;
+    border: 0;
+    flex-shrink: 0;
+    opacity: .58;
+}
+
+.gallery-strip button:first-child { margin-left: auto; }
+.gallery-strip button:last-child { margin-right: auto; }
+
+.gallery-strip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-strip button:is(:hover, [aria-current]) {
+    opacity: 1;
+}
+
+.gallery-strip button[aria-current] {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .gallery-stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        justify-items: center;
+    }
+
+    .gallery figure {
+        grid-area: 1 / 1 / 2 / 3;
+    }
+
+    .gallery-stage button:first-child {
+        justify-self: end;
+    }
+
+    .gallery-stage button:last-child {
+        justify-self: start;
+    }
+
+    .gallery figcaption {
+        font-size: .875rem;
+    }
+}
+
+@media (max-height: 560px) {
+    .gallery .modal-content {
+        padding-block: .5rem;
+        gap: .5rem;
+    }
+
+    .gallery-strip {
+        display: none;
+    }
+
+    .gallery figure {
+        gap: .5rem;
+    }
+}

@@ -1,7 +1,8 @@
 .site-header {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    margin-bottom: calc(-1 * var(--header-height));
     background: var(--paper);
     box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
 }
@@ -31,7 +32,7 @@
 }
 
 .navbar-nav {
-    gap: clamp(1.5rem, 3.2vw, 3.75rem);
+    gap: clamp(1rem, 2.4vw, 3.5rem);
 }
 
 .navbar-nav .nav-link {
@@ -39,7 +40,13 @@
     transition: color var(--motion);
 }
 
-.nav-link[aria-current]::before {
+.navbar .dropdown-toggle span {
+    position: relative;
+    display: inline-block;
+}
+
+a.nav-link[aria-current]::before,
+.dropdown-toggle[aria-current] span::before {
     content: "";
     position: absolute;
     inset: auto 0 0;
@@ -47,6 +54,10 @@
     width: 1.6rem;
     height: 2px;
     background: var(--cyan);
+}
+
+.dropdown-toggle[aria-current] span::before {
+    bottom: calc(-1 * var(--bs-nav-link-padding-y));
 }
 
 .navbar .dropdown-toggle::after {
@@ -77,6 +88,8 @@
     --bs-dropdown-item-padding-y: .75rem;
     --bs-dropdown-font-size: .95rem;
     --bs-dropdown-spacer: .6rem;
+    max-width: min(22rem, 88vw);
+    width: max-content;
 }
 
 .nav-phone {
@@ -92,6 +105,20 @@
 .nav-phone:hover,
 .nav-phone .icon {
     color: var(--blue-hover);
+}
+
+.navbar .dropdown-item {
+    white-space: normal;
+}
+
+@media (min-width: 992px) and (max-width: 1130px) {
+    .navbar-nav {
+        gap: 1.125rem;
+    }
+
+    .site-header .navbar {
+        font-size: .9rem;
+    }
 }
 
 @media (max-width: 991.98px) {
@@ -145,12 +172,13 @@
 
     .navbar-nav .nav-link {
         width: fit-content;
-        padding-block: .75rem;
+        --bs-nav-link-padding-y: .75rem;
         font-size: 1.125rem;
     }
 
     .navbar .dropdown-menu {
         margin: 0;
+        width: 100%;
         padding: 0;
         border: 0;
         border-left: 2px solid var(--cyan);
